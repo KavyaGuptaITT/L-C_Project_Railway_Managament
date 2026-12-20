@@ -1,0 +1,20 @@
+# Copy this file to config/config.properties and fill in your values.
+# config/config.properties is git-ignored - never commit real credentials.
+#
+# Every value can also be supplied through an environment variable,
+# which takes precedence over this file:
+#   db.url       -> RAILWAY_DB_URL
+#   db.user      -> RAILWAY_DB_USER
+#   db.password  -> RAILWAY_DB_PASSWORD
+
+# SQL Server login (user + password)
+db.url=jdbc:sqlserver://localhost:1433;databaseName=RailwayDB;encrypt=true;trustServerCertificate=true
+db.user=railway_app
+db.password=change_me
+
+# Windows authentication instead: add ;integratedSecurity=true to db.url,
+# leave db.user / db.password empty, and put mssql-jdbc_auth-<ver>.x64.dll on java.library.path.
+
+# Business settings (used from Step 2 onwards)
+booking.advance.days=60
+booking.max.passengers=6
