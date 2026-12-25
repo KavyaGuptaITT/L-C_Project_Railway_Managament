@@ -15,6 +15,6 @@ db.password=change_me
 # Windows authentication instead: add ;integratedSecurity=true to db.url,
 # leave db.user / db.password empty, and put mssql-jdbc_auth-<ver>.x64.dll on java.library.path.
 
-# Business settings (used from Step 2 onwards)
+# Business settings: how many days ahead a ticket can be booked, and the travellers allowed per booking
 booking.advance.days=60
 booking.max.passengers=6
