@@ -46,8 +46,8 @@ CREATE TABLE Passengers (
     FullName      NVARCHAR(100)      NOT NULL,
     Email         VARCHAR(100)       NOT NULL CONSTRAINT UQ_Passengers_Email UNIQUE,
     Phone         VARCHAR(15)        NOT NULL,
-    DateOfBirth   DATE               NULL,
-    Gender        CHAR(1)            NULL
+    DateOfBirth   DATE               NOT NULL,
+    Gender        CHAR(1)            NOT NULL
                   CONSTRAINT CK_Passengers_Gender CHECK (Gender IN ('M', 'F', 'O')),
     CONSTRAINT FK_Passengers_Users FOREIGN KEY (UserId) REFERENCES Users(UserId)
 );
@@ -61,7 +61,7 @@ CREATE TABLE Stations (
     StationCode   VARCHAR(10)        NOT NULL CONSTRAINT UQ_Stations_Code UNIQUE,
     StationName   NVARCHAR(100)      NOT NULL,
     City          NVARCHAR(50)       NOT NULL,
-    State         NVARCHAR(50)       NULL,
+    State         NVARCHAR(50)       NOT NULL,
     IsActive      BIT                NOT NULL CONSTRAINT DF_Stations_IsActive DEFAULT 1
 );
 GO
@@ -142,7 +142,7 @@ CREATE TABLE Seats (
     TravelClassId  INT          NOT NULL,
     CoachNumber    VARCHAR(5)   NOT NULL,       -- e.g. S1, B2, A1
     SeatNumber     INT          NOT NULL CONSTRAINT CK_Seats_Number CHECK (SeatNumber > 0),
-    BerthType      VARCHAR(12)  NULL
+    BerthType      VARCHAR(12)  NOT NULL
                    CONSTRAINT CK_Seats_Berth CHECK (BerthType IN ('LOWER', 'MIDDLE', 'UPPER', 'SIDE_LOWER', 'SIDE_UPPER', 'SEAT')),
     IsActive       BIT          NOT NULL CONSTRAINT DF_Seats_IsActive DEFAULT 1,
     CONSTRAINT FK_Seats_TravelClasses FOREIGN KEY (TravelClassId) REFERENCES TravelClasses(TravelClassId),
@@ -167,7 +167,7 @@ GO
 
 /* ---------------------------------------------------------------------
    10. CANCELLATION RULES - configurable refund tiers
-       Tier applies when  MinHoursBefore <= hoursLeft < MaxHoursBefore
+       Tier applies when  MinHoursBefore < hoursLeft <= MaxHoursBefore
        (MaxHoursBefore NULL = no upper bound)
    --------------------------------------------------------------------- */
 CREATE TABLE CancellationRules (
