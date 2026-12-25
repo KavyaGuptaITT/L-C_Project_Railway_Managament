@@ -1,7 +1,8 @@
 package com.railway;
 
+import com.railway.config.AppConfig;
+import com.railway.db.DriverManagerConnectionProvider;
 import com.railway.exception.RailwayException;
-import com.railway.util.DBConnection;
 
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -23,7 +24,7 @@ public class Main {
 
     public static void main(String[] args) {
         printBanner();
-        try (Connection connection = DBConnection.getConnection()) {
+        try (Connection connection = new DriverManagerConnectionProvider(AppConfig.load()).openConnection()) {
             DatabaseMetaData meta = connection.getMetaData();
             System.out.println("Connected to : " + meta.getDatabaseProductName()
                     + " " + meta.getDatabaseProductVersion().split("\\s")[0]);
