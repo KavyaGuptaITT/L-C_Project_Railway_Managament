@@ -1,4 +1,5 @@
 /**
- * Entity (POJO) classes that mirror database tables - added from Step 2 (User, Train, Station, Booking, ...).
+ * Immutable domain values (Java records) and enums shared by every layer: users, trains, routes, schedules,
+ * bookings, travellers, payments and the read models used by search and reports. Optional replaces null.
  */
 package com.railway.model;
